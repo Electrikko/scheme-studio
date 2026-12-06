@@ -1,0 +1,12 @@
+{
+  "tipo": "unifilar",
+  "subtitulo": "Punto de luz conmutado",
+  "lugar": "Circuito C1 · Alumbrado",
+  "datos": [{"k": "Tensión", "v": "230 V ~ 50 Hz"}, {"k": "Sección", "v": "1,5 mm²"}, {"k": "Protección", "v": "PIA 10 A"}],
+  "aviso": "Atención: cortar la alimentación antes de manipular.\nComprobar ausencia de tensión en los dos conmutadores.",
+  "cajetin": {"autor": "Tu nombre", "fecha": "05/12/2026", "centro": "Tu centro"},
+  "circuito": {
+    "alimentacion": {"proteccion": "PIA 10 A", "seccion": "1,5 mm²"},
+    "ramas": [["S1 conmutador", "S2 conmutador", "E1 lámpara 60 W"]]
+  }
+}

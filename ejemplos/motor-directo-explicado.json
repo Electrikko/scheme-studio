@@ -1,0 +1,59 @@
+{
+ "tipo": "motor",
+ "titulo": "Esquema multifilar",
+ "subtitulo": "Arranque directo de motor trifásico",
+ "colores": "conductores",
+ "motor": {
+  "arranque": "directo",
+  "vista": "ambos",
+  "red": "3 ~ 400 V 50 Hz",
+  "motor": {
+   "valor": "4 kW"
+  },
+  "señalizacion": true
+ },
+ "notas": [
+  {
+   "ref": "Q1",
+   "titulo": "Entrada de red",
+   "texto": "Al cerrar Q1 llegan L1, L2 y L3. Los fusibles se funden si hay un cortocircuito."
+  },
+  {
+   "ref": "F1",
+   "titulo": "Protección del mando",
+   "texto": "F1 protege el circuito que gobierna el motor."
+  },
+  {
+   "ref": "S1",
+   "titulo": "Marcha",
+   "texto": "Al pulsar S1 la corriente llega a la bobina de KM1."
+  },
+  {
+   "ref": "KM1",
+   "titulo": "El contactor cierra",
+   "texto": "La bobina atrae los contactos de potencia y el motor recibe las tres fases. Un contacto auxiliar de KM1 mantiene la bobina al soltar S1."
+  },
+  {
+   "ref": "M1",
+   "titulo": "El motor gira",
+   "texto": "Su carcasa va a tierra (PE) por seguridad."
+  },
+  {
+   "ref": "H1",
+   "titulo": "Piloto",
+   "texto": "H1 se enciende mientras el motor funciona."
+  },
+  {
+   "ref": "S0",
+   "titulo": "Paro",
+   "texto": "Al pulsar S0 se corta la bobina: KM1 se abre y el motor para."
+  },
+  {
+   "ref": "F2",
+   "tipo": "aviso",
+   "titulo": "Sobrecarga",
+   "texto": "Si el motor se sobrecarga, el relé térmico F2 abre el mando y lo para solo."
+  }
+ ],
+ "colorNotas": "funcion"
+}

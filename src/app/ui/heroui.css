@@ -1,0 +1,20 @@
+/* Generado por heroui.mjs (npm run dev / build): el CSS de HeroUI solo de las piezas que usa la app, en su orden. */
+@import "@heroui/styles/components/close-button.css";
+@import "@heroui/styles/components/description.css";
+@import "@heroui/styles/components/error-message.css";
+@import "@heroui/styles/components/field-error.css";
+@import "@heroui/styles/components/label.css";
+@import "@heroui/styles/components/breadcrumbs.css";
+@import "@heroui/styles/components/link.css";
+@import "@heroui/styles/components/button.css";
+@import "@heroui/styles/components/button-group.css";
+@import "@heroui/styles/components/badge.css";
+@import "@heroui/styles/components/spinner.css";
+@import "@heroui/styles/components/toast.css";
+@import "@heroui/styles/components/input.css";
+@import "@heroui/styles/components/radio-group.css";
+@import "@heroui/styles/components/radio.css";
+@import "@heroui/styles/components/textfield.css";
+@import "@heroui/styles/components/surface.css";
+@import "@heroui/styles/components/modal.css";
+@import "@heroui/styles/components/combo-box.css";

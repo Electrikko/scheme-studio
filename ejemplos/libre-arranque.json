@@ -1,0 +1,18 @@
+{
+  "tipo": "libre",
+  "subtitulo": "Marcha y paro de un contactor",
+  "libre": {
+    "elementos": [
+      {"id": "F1", "simbolo": "fusible", "x": 0, "y": 0},
+      {"id": "S0", "simbolo": "pulsador_nc", "x": 0, "y": 7},
+      {"id": "S1", "simbolo": "pulsador", "x": 0, "y": 13},
+      {"id": "KM1a", "simbolo": "contacto", "x": 6, "y": 13, "ref": "KM1"},
+      {"id": "KM1", "simbolo": "telerruptor", "x": 0, "y": 20, "valor": "Bobina"}
+    ],
+    "cables": [
+      {"de": [0, -5], "a": "F1.1"}, {"de": "F1.2", "a": "S0.1"}, {"de": "S0.2", "a": "S1.1"},
+      {"de": "S1.2", "a": "KM1.1"}, {"de": "KM1a.2", "a": [0, 10]}, {"de": "KM1a.1", "a": [0, 16.5]}, {"de": "KM1.2", "a": [0, 25]}
+    ],
+    "textos": [{"x": -3, "y": -5, "texto": "L"}, {"x": -3, "y": 25.3, "texto": "N"}]
+  }
+}

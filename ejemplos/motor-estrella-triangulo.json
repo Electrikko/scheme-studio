@@ -1,0 +1,11 @@
+{
+ "tipo": "motor",
+ "subtitulo": "Arranque estrella-triángulo",
+ "motor": {
+  "arranque": "estrella-triangulo",
+  "red": "3 ~ 400 V 50 Hz",
+  "motor": {
+   "valor": "5,5 kW"
+  }
+ }
+}

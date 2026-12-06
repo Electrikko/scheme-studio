@@ -1,0 +1,147 @@
+{
+  "name": "scheme-studio",
+  "productName": "Scheme Studio",
+  "version": "0.2.4",
+  "description": "Esquemas eléctricos al instante para Claude: funcional, multifilar, unifilar y planta, en SVG, PNG, PDF y DOCX.",
+  "license": "GPL-3.0-or-later",
+  "main": "dist/app/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "symbols": "node scripts/build-symbols.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"dist/test/*.test.js\"",
+    "start": "npm run build && electron .",
+    "mcpb": "node scripts/servidor.mjs",
+    "dist": "npm run build && npm run mcpb && electron-builder"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@resvg/resvg-wasm": "^2.6.2",
+    "fflate": "^0.8.3",
+    "fontkit": "^3.0.0",
+    "pdfkit": "^0.21.0",
+    "svg-to-pdfkit": "^0.1.8"
+  },
+  "devDependencies": {
+    "@fontsource-variable/stack-sans-headline": "^5.3.0",
+    "@fontsource-variable/stack-sans-text": "^5.3.0",
+    "@heroui/react": "^3.2.8",
+    "@heroui/styles": "^3.2.8",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/pdfkit": "^0.17.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "docx": "^9.16.2",
+    "docx-preview": "^0.4.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.88.0",
+    "motion": "^15.0.1",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^7.3.8",
+    "zod": "^4.6.7"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "electron-winstaller@5.4.0": true,
+    "electron@45.6.1": true
+  },
+  "author": {
+    "name": "Electrikko",
+    "email": "noreply@users.noreply.github.com"
+  },
+  "homepage": "https://github.com/",
+  "build": {
+    "appId": "studio.scheme.app",
+    "productName": "Scheme Studio",
+    "executableName": "scheme-studio",
+    "artifactName": "SchemeStudio-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "release",
+      "buildResources": "build-res"
+    },
+    "files": [
+      "dist/**",
+      "assets/**",
+      "build-res/icono.png",
+      "package.json",
+      "!dist/test/**",
+      "!dist/dev/**",
+      "!dist/cli.js"
+    ],
+    "extraResources": [
+      {
+        "from": "build/servidor-app",
+        "to": "servidor"
+      },
+      {
+        "from": "release/scheme-studio.mcpb",
+        "to": "scheme-studio.mcpb"
+      }
+    ],
+    "asar": true,
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Education",
+      "icon": "build-res/iconos",
+      "synopsis": "Esquemas eléctricos para Claude",
+      "maintainer": "Electrikko",
+      "syncDesktopName": true,
+      "desktop": {
+        "entry": {
+          "StartupWMClass": "scheme-studio",
+          "Icon": "scheme-studio"
+        }
+      }
+    },
+    "deb": {
+      "packageCategory": "education"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build-res/icono.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "Scheme Studio",
+      "artifactName": "SchemeStudio-${version}-windows-instalador.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.education",
+      "icon": "build-res/icono.png",
+      "identity": null
+    },
+    "dmg": {
+      "artifactName": "SchemeStudio-${version}-macos.${ext}"
+    },
+    "publish": null
+  },
+  "desktopName": "scheme-studio.desktop"
+}

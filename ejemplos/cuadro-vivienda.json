@@ -1,0 +1,19 @@
+{
+  "tipo": "cuadro",
+  "subtitulo": "Cuadro general de vivienda",
+  "lugar": "Electrificación básica · 5750 W",
+  "datos": [{"k": "Tensión", "v": "230 V ~"}, {"k": "Potencia", "v": "5750 W"}, {"k": "Derivación", "v": "2×10 mm² + T"}],
+  "cuadro": {
+    "acometida": ["contador"],
+    "general": "IGA 25 A",
+    "diferenciales": [
+      {"valor": "40 A 30 mA", "circuitos": [
+        {"nombre": "Alumbrado", "pia": "10 A", "seccion": "1,5 mm²", "tubo": "16 mm"},
+        {"nombre": "Tomas uso general", "pia": "16 A", "seccion": "2,5 mm²", "tubo": "20 mm"},
+        {"nombre": "Cocina y horno", "pia": "25 A", "seccion": "6 mm²", "tubo": "25 mm"},
+        {"nombre": "Lavadora y termo", "pia": "20 A", "seccion": "4 mm²", "tubo": "20 mm"},
+        {"nombre": "Baño y cocina", "pia": "16 A", "seccion": "2,5 mm²", "tubo": "20 mm"}
+      ]}
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "tipo": "funcional",
+  "subtitulo": "Arranque directo · circuito de mando",
+  "circuito": {
+    "alimentacion": {"proteccion": "Fusible 2 A", "fase": "L", "neutro": "N"},
+    "ramas": [
+      ["F2 térmico", "S0 pulsador nc", {"paralelo": [["S1 pulsador"], ["KM1 contacto auxiliar"]]}, "KM1 bobina"],
+      ["KM1 contacto auxiliar", "H1 piloto Marcha"]
+    ]
+  }
+}

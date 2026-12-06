@@ -1,0 +1,61 @@
+# Al subir una etiqueta v* compila Scheme Studio en Linux, Windows y macOS y crea la versión con los instaladores.
+name: Publicar
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compilar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm run mcpb
+      - name: Instaladores
+        run: npx electron-builder --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cajetin-${{ matrix.os }}
+          path: |
+            release/*.AppImage
+            release/*.deb
+            release/*.exe
+            release/*.dmg
+            release/scheme-studio.mcpb
+          if-no-files-found: ignore
+
+  version:
+    needs: compilar
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artefactos
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: artefactos/*
+          draft: false
+          body: |
+            Descarga el instalador de tu sistema, ábrelo y sigue la bienvenida: conecta Scheme Studio con Claude en un minuto.
+            - Windows: `SchemeStudio-…-windows-instalador.exe`
+            - macOS: `SchemeStudio-…-macos.dmg` (la primera vez: clic derecho → Abrir)
+            - Linux: `.AppImage` (dale permiso de ejecución) o `.deb`
+            - Solo Claude Desktop, sin app: `scheme-studio.mcpb`

@@ -1,0 +1,11 @@
+{
+  "tipo": "funcional",
+  "subtitulo": "Alumbrado con telerruptor desde tres puntos",
+  "circuito": {
+    "alimentacion": {"proteccion": "PIA 10 A"},
+    "ramas": [
+      [{"paralelo": [["S1 pulsador"], ["S2 pulsador"], ["S3 pulsador"]]}, "KA1 telerruptor"],
+      ["KA1 contacto", "E1 lámpara"]
+    ]
+  }
+}

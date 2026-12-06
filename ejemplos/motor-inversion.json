@@ -1,0 +1,11 @@
+{
+ "tipo": "motor",
+ "subtitulo": "Inversión de giro",
+ "motor": {
+  "arranque": "inversion",
+  "red": "3 ~ 400 V 50 Hz",
+  "motor": {
+   "valor": "5,5 kW"
+  }
+ }
+}

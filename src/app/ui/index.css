@@ -1,0 +1,222 @@
+@import "tailwindcss";
+/* HeroUI v3 por piezas: solo el CSS de lo que se usa (scripts/heroui.mjs) */
+@import "@heroui/styles/base/base.css" layer(base);
+@import "./heroui.css" layer(components);
+@import "@heroui/styles/themes/default" layer(theme);
+@import "@heroui/styles/utilities";
+@import "@heroui/styles/variants";
+@import "@fontsource-variable/stack-sans-text";
+@import "@fontsource-variable/stack-sans-headline";
+@import "@fontsource-variable/geist-mono";
+
+@theme inline {
+  --font-sans: "Stack Sans Text Variable", system-ui, sans-serif;
+  --font-heading: "Stack Sans Headline Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  /* Escala con nombre: nada de tamaños sueltos */
+  --text-tecla: 10.5px;
+  --text-mini: 11.5px;
+  --text-meta: 12.5px;
+  --text-ui: 13px;
+  --text-cuerpo: 13.5px;
+  --text-fila: 14.5px;
+  --text-titulo: 17px;
+  --text-portada: 30px;
+  /* Colores por variable: oscuro por defecto, claro con html.claro */
+  --color-lienzo: var(--c-lienzo);
+  --color-punto: var(--c-punto);
+  --color-panel: var(--c-panel);
+  --color-tinta: var(--c-tinta);
+  --color-gris: var(--c-gris);
+  --color-gris-claro: var(--c-gris-claro);
+  --color-raya: var(--c-raya);
+  /* «rojo» es el acento: blanco en oscuro, negro en claro (colores de la marca: blanco y negro) */
+  --color-rojo: var(--c-acento);
+  --color-rojo-suave: var(--c-rojo-suave);
+  --color-contra: var(--c-contra);
+  --color-peligro: var(--c-peligro);
+  --color-ok: var(--c-ok);
+  --color-codigo: #0b0c0f;
+  --shadow-flota: var(--c-sombra-flota);
+  --shadow-hoja: var(--c-sombra-hoja);
+  --radius-flota: 4px;
+}
+
+/* Acento de HeroUI en blanco y negro, esquinas casi rectas */
+:root {
+  --accent: var(--c-acento);
+  --accent-hover: var(--c-acento-hover);
+  --accent-foreground: var(--c-contra);
+  --accent-soft: var(--c-rojo-suave);
+  --accent-soft-foreground: var(--c-acento);
+  --focus: var(--c-acento);
+  --radius: 4px;
+  --field-radius: 4px;
+}
+/* oscuro (por defecto): pizarra casi negra, las hojas siguen blancas como papel */
+:root {
+  --c-lienzo: #0a0a0a;
+  --c-punto: #262626;
+  --c-panel: #141414;
+  --c-tinta: #f5f5f5;
+  --c-gris: #a3a3a3;
+  --c-gris-claro: #6b6b6b;
+  --c-raya: #262626;
+  --c-acento: #ffffff;
+  --c-acento-hover: #d4d4d4;
+  --c-contra: #0a0a0a;
+  --c-rojo-suave: #1f1f1f;
+  --c-peligro: #ff6b6b;
+  --c-ok: #33c271;
+  --c-marca: 0.06;
+  --c-sombra-flota: 0 8px 24px -8px rgb(0 0 0 / 0.7);
+  --c-sombra-hoja: 0 1px 2px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+:root.claro {
+  --c-lienzo: #fafafa;
+  --c-punto: #d4d4d4;
+  --c-panel: #ffffff;
+  --c-tinta: #0a0a0a;
+  --c-gris: #525252;
+  --c-gris-claro: #8a8a8a;
+  --c-raya: #e5e5e5;
+  --c-acento: #0a0a0a;
+  --c-acento-hover: #262626;
+  --c-contra: #ffffff;
+  --c-rojo-suave: #ededed;
+  --c-peligro: #c4161c;
+  --c-ok: #1f9d55;
+  --c-marca: 0.045;
+  --c-sombra-flota: 0 8px 24px -10px rgb(0 0 0 / 0.18);
+  --c-sombra-hoja: 0 1px 2px rgb(0 0 0 / 0.08);
+  color-scheme: light;
+}
+
+html, body, #raiz { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-tinta);
+  background: var(--color-lienzo);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  overflow: hidden;
+}
+input, textarea, .seleccionable { user-select: text; }
+
+.lienzo {
+  background-color: var(--color-lienzo);
+  background-image: radial-gradient(var(--color-punto) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+/* «Tema y modo»: plano en negro, con rejilla fina (cada 4 cuadros, una raya más clara), luz en el centro y grano */
+:root {
+  --c-plano: #0f0f10;
+  --c-plano-raya: rgb(255 255 255 / 0.04);
+  --c-plano-raya-fuerte: rgb(255 255 255 / 0.095);
+  --c-plano-luz: rgb(255 255 255 / 0.055);
+  --c-plano-sombra: rgb(0 0 0 / 0.55);
+}
+:root.claro {
+  --c-plano: #f3f3f2;
+  --c-plano-raya: rgb(0 0 0 / 0.045);
+  --c-plano-raya-fuerte: rgb(0 0 0 / 0.085);
+  --c-plano-luz: rgb(255 255 255 / 0.7);
+  --c-plano-sombra: rgb(0 0 0 / 0.07);
+}
+.plano-negro { background-color: var(--c-plano); }
+.plano-rejilla {
+  background-image:
+    linear-gradient(var(--c-plano-raya-fuerte) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-plano-raya-fuerte) 1px, transparent 1px),
+    linear-gradient(var(--c-plano-raya) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-plano-raya) 1px, transparent 1px);
+}
+.plano-luz {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 60% 55% at 42% 46%, var(--c-plano-luz), transparent 72%),
+    radial-gradient(ellipse 85% 80% at 50% 50%, transparent 55%, var(--c-plano-sombra));
+  opacity: 0.9;
+}
+/* texto que espera: un brillo que lo recorre (la bienvenida, mientras llega la IA) */
+.brillo {
+  background: linear-gradient(90deg, var(--c-gris-claro) 0%, var(--c-gris-claro) 35%, var(--c-tinta) 50%, var(--c-gris-claro) 65%, var(--c-gris-claro) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brillo 2.2s linear infinite;
+}
+@keyframes brillo { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+.flota {
+  background: var(--color-panel);
+  border-radius: var(--radius-flota);
+  box-shadow: var(--shadow-flota);
+  outline: 1px solid var(--c-raya);
+}
+/* el esquema que devuelve el motor, a lo ancho de su marco */
+.svg-ajustado svg { display: block; width: 100%; height: auto; }
+.svg-ajustado-alto svg { display: block; width: auto; height: 100%; max-width: 100%; margin: 0 auto; }
+
+/* barras de desplazamiento: finas y solo mientras algo se mueve (desplazar.ts pone «desplazando» unos 700 ms) */
+/* HeroUI pone scrollbar-color en sus contenedores y se hereda: con eso Chromium ignora estas reglas y pinta la barra del sistema con flechas */
+:root, :root * { --scrollbar-width: auto; --scrollbar-color: auto; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background-color: transparent; border-radius: 3px; border: 1.5px solid transparent; background-clip: content-box; }
+.desplazando::-webkit-scrollbar-thumb { background-color: color-mix(in oklab, var(--c-gris) 45%, transparent); }
+::-webkit-scrollbar-thumb:hover { background-color: color-mix(in oklab, var(--c-gris) 70%, transparent); }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+
+/* sombra de «aún hay más»: un fundido arriba o abajo que se va al llegar al tope (data-arriba / data-abajo, desplazar.ts) */
+@property --sombra-arriba { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --sombra-abajo { syntax: "<length>"; inherits: false; initial-value: 0px; }
+[data-sombras] {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--sombra-arriba), #000 calc(100% - var(--sombra-abajo)), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--sombra-arriba), #000 calc(100% - var(--sombra-abajo)), transparent 100%);
+  transition: --sombra-arriba 180ms ease-out, --sombra-abajo 180ms ease-out;
+}
+[data-sombras][data-arriba] { --sombra-arriba: 28px; }
+[data-sombras][data-abajo] { --sombra-abajo: 28px; }
+
+/* foco con teclado: una línea fina y separada, no el anillo gordo de HeroUI */
+[data-focus-visible="true"], :focus-visible {
+  --tw-ring-offset-width: 2px;
+  --tw-ring-shadow: 0 0 0 calc(1px + var(--tw-ring-offset-width)) color-mix(in oklab, var(--c-acento) 75%, transparent);
+}
+
+/* la X de los diálogos, sin recuadro: gris y blanca al pasar */
+.close-button--default, .close-button--default:hover, .close-button--default[data-hovered="true"] { background: transparent; }
+.close-button--default { color: var(--c-gris-claro); }
+.close-button--default:hover, .close-button--default[data-hovered="true"] { color: var(--c-tinta); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ventana sin marco: zonas para arrastrarla */
+.arrastrable { -webkit-app-region: drag; }
+.no-arrastrable, .arrastrable button, .arrastrable a, .arrastrable input, .arrastrable [role=link] { -webkit-app-region: no-drag; }
+
+/* esquinas casi rectas en todo HeroUI (sus botones usan rounded-3xl = 3 × --radius) */
+:root {
+  --radius-xs: 2px; --radius-sm: 3px; --radius-md: 4px; --radius-lg: 4px; --radius-xl: 4px;
+  --radius-2xl: 4px; --radius-3xl: 4px; --radius-4xl: 4px;
+}
+
+/* visor de DOCX (docx-preview): sin su fondo gris, páginas centradas como las del PDF */
+.visor-docx .docx-wrapper { background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.visor-docx .docx-wrapper > section.docx { margin: 0; position: relative; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 4px 16px rgb(0 0 0 / 0.18); }
+
+/* cursor: flecha negra con borde blanco, se distingue en oscuro y en claro */
+:root {
+  --flecha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 2.5 21 9.1 12.2 12.3 9 21Z' fill='%230a0a0a' stroke='white' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, default;
+}
+html, body, .cursor-pointer, .cursor-default, button, a, [role=button], [role=menuitem], [role=option], [role=radio], [role=checkbox] { cursor: var(--flecha); }
+.cursor-pointer, .cursor-default { cursor: var(--flecha) !important; }
+input, textarea, [contenteditable=true], .seleccionable { cursor: text; }
+
+/* Los avisos se van solos en unos segundos: sin la X de cerrar */
+[data-slot="toast-close"] { display: none; }

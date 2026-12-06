@@ -1,0 +1,18 @@
+{
+  "tipo": "planta",
+  "subtitulo": "Dormitorio y pasillo",
+  "lugar": "Punto de luz conmutado",
+  "aviso": "Atención: altura de mecanismos 1,10 m.\nCajas de registro a 30 cm del techo.",
+  "planta": {
+    "estancias": [{"nombre": "Dormitorio", "x": 0, "y": 0, "ancho": 3.6, "largo": 3.2}, {"nombre": "Pasillo", "x": 3.6, "y": 0, "ancho": 1.2, "largo": 3.2}],
+    "puertas": [{"x": 3.6, "y": 2.5, "ancho": 0.8, "pared": "v", "abre": "fuera"}],
+    "caja": {"x": 3.3, "y": 0.4},
+    "elementos": [
+      {"ref": "E1", "tipo": "lampara", "x": 1.8, "y": 1.6},
+      {"ref": "S1", "tipo": "conmutador", "x": 3.3, "y": 2.0},
+      {"ref": "S2", "tipo": "conmutador", "x": 0.4, "y": 2.9},
+      {"ref": "X1", "tipo": "toma", "x": 1.2, "y": 0.25}
+    ],
+    "lineas": [["caja", "E1", 3], ["caja", "S1", 3], ["S1", "S2", 3], ["caja", "X1", 3]]
+  }
+}
